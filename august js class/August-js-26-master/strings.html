@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<textarea name="" onkeyup="countWords()" id="items" cols="30 " placeholder="Enter your text here"></textarea>
+
+    <h1><span id="count">0</span> <span>words</span></h1>
+
+    <script>
+        let myName = "otaibayomisugbonoluwapamilerin"
+
+        console.log(myName.length); 
+
+        console.log(myName.startsWith("o"));
+
+        console.log(myName.indexOf("y"));
+
+        console.log(myName.includes("k"));
+
+        let  student = "   umar    "
+        console.log(student.trim());
+
+        console.log(myName.toUpperCase());
+
+        let fruit = "orange"
+
+        let splitted = fruit.split("a")
+        console.log(splitted);
+
+        console.log(myName.split("o"));
+
+        let some = "banana"
+        console.log(some.split(""));
+
+        let first = "OLuwa"
+        let second = "sayo"
+        
+        console.log(first.concat(second));
+
+        console.log(first.lastIndexOf("y"));
+        
+
+        function countWords(){
+            // console.log("I am working");
+            console.log(items.value);
+            console.log(items.value.split(" "));
+            console.log(items.value.split(" ").length);
+
+            count.innerHTML=items.value.split(" ").length;
+            
+            
+            
+            
+        }
+        
+        
+        
+        
+        
+        
+        
+        
+    </script>
+    
+</body>
+</html>

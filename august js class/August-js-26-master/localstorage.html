@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="imp" placeholder="Enter Name">
+    <button onclick="saveduser()">send</button>
+    <h1 id="result"></h1>
+    
+    <script>
+        localStorage.setItem("user", "pampam")
+
+        // localStorage.setItem("BestFood", "Ofada rice & sauce")
+
+        let storedUser = localStorage.getItem("user")
+
+        console.log(storedUser);
+
+        function saveduser() { 
+        localStorage.setItem("username", imp.value)
+
+        let storedUsername = localStorage.getItem("username")
+        result.innerHTML= storedUsername
+         }
+
+         localStorage.removeItem("user")
+         localStorage.clear()
+
+         let fruits = ["orange", "pineapple", "apple", "pawpaw"]
+
+         let convfruits =JSON.stringify(fruits)
+         localStorage.setItem("fruits", convfruits)
+
+         let storedfruits = localStorage.getItem(fruits)
+
+         let convStoredFruits = JSON.parse(storedfruits);
+        //  console.log(convStoredFruits);
+         
+        
+
+    </script>
+</body>
+</html>

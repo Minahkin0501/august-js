@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Document</title>
+
+</head>
+
+<body>
+
+ <script>
+
+
+let arr =["fufu",20, true, [], {}]
+
+let fruits =["mango", "orange", "grapes", "lemon", "apple", "pineapple", "banana" ]
+
+console.log(fruits[3]); //gets the index
+
+
+console.log(fruits.concat(["cashew","watermelon"])); //adds array together
+
+
+console.log(fruits.length); //gets the length of the array
+
+
+console.log(fruits.includes("mango")); //check if the array includes the string
+
+fruits.pop() //removes the last item in an array
+
+console.log(fruits);
+
+fruits.push("strawberry")
+
+console.log(fruits);
+
+fruits.shift()
+
+console.log(fruits);
+ 
+fruits.unshift("kiwi") //add as first item
+
+console.log(fruits);
+
+
+// sliic $ splice
+
+let stationaries=[ "biro","pencil","sharpener", "ruler","eraser","chalk" ]
+
+// start count->use index knowledge
+
+ // end count->use length knowledge
+
+ console.log(stationaries.slice(5,4));
+ console.log(stationaries.slice(4,4)); //will log an empty array because it can show a back item before a front
+
+let students = ["Marigold", "Faith", "Smurf", "Bolu", "Umar", "Pampam", "Smith" ]
+
+students.splice(2,1, "Dara")
+console.log(students);
+
+//start -index
+//(end)deleteCount - how many times to delete(length)
+
+</script>
+
+</body>
+
+</html>

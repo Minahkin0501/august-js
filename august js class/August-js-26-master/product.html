@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <style>
+        /* Cart button now sits fixed at the BOTTOM of the screen instead of the top */
+        #cartBtn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1001;
+            box-shadow: 0 2px 8px rgba(0,0,0,.3);
+            background-color: #f5f1e8;
+            border-color: #d8d2c2;
+            color: #3a3a3a;
+        }
+
+        #cartBtn:hover {
+            background-color: #ece5d6;
+            color: #3a3a3a;
+        }
+
+        /* Cart drawer now slides UP from the bottom instead of in from the right,
+           and uses an off-white background instead of plain white */
+        #cartDrawer {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: -400px;
+            width: 100%;
+            max-height: 340px;
+            background: #f5f1e8;
+            border-top: 1px solid #d8d2c2;
+            padding: 15px;
+            transition: bottom 0.3s;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        #cartDrawer.open {
+            bottom: 0;
+        }
+
+        /* leave a little breathing room at the bottom of the page so the fixed
+           cart button never overlaps page content */
+        body {
+            padding-bottom: 80px;
+        }
+    </style>
+</head>
+
+<body onload="(getLocal(), searchItems(), getCartLocal())" class="px-3 pt-5">
+
+    <button id="cartBtn" class="btn" onclick="toggleCart()">
+        Add to Cart (<span id="cartCount">0</span>)
+    </button>
+
+    <div class="d-flex mb-3">
+        <input type="text" id="prodName" placeholder="Product Name" autofocus />
+        <input type="text" id="prodPrice" placeholder="Product Price" />
+        <input type="text" id="prodQuan" placeholder="Product Quantity" />
+        <input type="text" id="prodImage" placeholder="Product Image" />
+        <button onclick="submitProduct()" class="btn btn-dark ">Submit Product</button>
+    </div>
+    <input type="text" id="inp" placeholder="Search product or price" onkeyup="searchItems()" /> <br> <br>
+    <div id="result" class="d-flex gap-2 flex-wrap">
+
+    </div>
+
+
+
+
+    <div class="mt-3">
+        <button class="btn btn-dark" onclick="deleteFirst()">Delete First</button>
+        <button class="btn btn-dark" onclick="addAsFirst()">Add as first</button>
+        <button class="btn btn-dark" onclick="reverseItems()">Reverse Items</button>
+        <button class="btn btn-dark" onclick="clearAll()">Clear all</button>
+        <button class="btn btn-dark" onclick="deleteLastItem()">Delete Last</button>
+    </div>
+
+
+    <div id="cartDrawer">
+        <button class="btn btn-sm btn-secondary" onclick="toggleCart()">Close</button>
+        <h4>Add to Cart</h4>
+        <p id="cartMsg"></p>
+        <div id="cartBody"></div>
+    </div>
+    <script>
+        let products = [];
+        let cart = [];
+
+        function submitProduct() {
+            if (prodName.value == "" || prodName.value.trim().length < 1) {
+                alert("Fill a product name");
+            } else {
+                console.log(prodName.value);
+
+                let prodObj = {
+                    productName: prodName.value,
+                    productPrice: prodPrice.value,
+                    productImage: prodImage.value,
+                    productQuantity: prodQuan.value,
+                    addedToCart: false
+
+                }
+
+                console.log(prodObj);
+
+
+                products.push(prodObj);
+
+                storeToLocal()
+
+                console.log(products);
+                prodName.value = "";
+                displayProd()
+            }
+        }
+
+        // Store the PRODUCT list. (Previously there were two functions named
+        // storeToLocal — the second one silently overwrote the first and tried
+        // to save an undefined "convCart" variable under the "products" key,
+        // which broke both product saving and cart saving.)
+        function storeToLocal() {
+            let convProd = JSON.stringify(products)
+            localStorage.setItem("products", convProd)
+        }
+
+        // Store the CART list separately, under its own key.
+        function storeCartToLocal() {
+            let convCart = JSON.stringify(cart)
+            localStorage.setItem("cart", convCart)
+        }
+
+        function getLocal() {
+            let storedProd = localStorage.getItem("products")
+            let convProd = JSON.parse(storedProd)
+
+            console.log(convProd);
+
+            if (convProd == null) {
+                displayProd()
+            } else {
+                products = convProd
+
+                displayProd()
+            }
+
+        }
+
+
+        function getCartLocal() {
+            let storedCart = localStorage.getItem("cart");
+            let convCart = JSON.parse(storedCart);
+
+            if (convCart == null) {
+                displayCart();
+            } else {
+                cart = convCart;
+                displayCart();
+            }
+        }
+        const searchItems = () => {
+            if (inp.value == "") {
+                getLocal()
+            } else {
+                const searchProd = products.filter((prod) =>
+                    prod.productName.toLowerCase().includes(inp.value.trim().toLowerCase()) || prod.productPrice.toLowerCase().includes(inp.value.trim().toLowerCase())
+                );
+                console.log(searchProd);
+                products = searchProd;
+                displayProd();
+            }
+        }
+
+        function displayProd() {
+            result.innerHTML = ""
+            for (let i = 0; i < products.length; i++) {
+
+                result.innerHTML += `<div class="card" style="width: 18rem;">
+              <img src="${products[i].productImage}" class="card-img-top" alt="...">
+              <div class="card-body">
+                <h5 class="card-title">${products[i].productName}</h5>
+                <p class="card-text">${products[i].productPrice}</p>
+               <span><button class="btn btn-danger" onclick='deleteItem(${i})'>Delete</button><button class="btn btn-primary" onclick='editItem(${i})'>Edit</button></span><br/>
+               <button id="cart-${i}" class= "${products[i].addedToCart ? 'btn btn-success' : 'btn btn-dark'}" onclick='addToCart(${i})'>${products[i].addedToCart ? "Added To Cart" : "Add To Cart"}</button>
+              </div>
+            </div>`
+            }
+        }
+
+        function deleteLastItem() {
+            products.pop()
+            displayProd()
+            storeToLocal()
+        }
+
+
+        function deleteFirst() {
+            products.shift()
+            displayProd()
+            storeToLocal()
+        }
+
+        function addAsFirst() {
+            products.unshift(prodName.value)
+            displayProd()
+            storeToLocal()
+        }
+
+        function clearAll() {
+            products = []
+            displayProd()
+            storeToLocal()
+        }
+
+
+        function reverseItems() {
+            products.reverse()
+            displayProd()
+            storeToLocal()
+        }
+
+        function deleteItem(index) {
+            products.splice(index, 1)
+
+            displayProd()
+            storeToLocal()
+        }
+
+        function addToCart(index) {
+            products[index].addedToCart = !products[index].addedToCart
+            console.log(products[index].addedToCart);
+
+            if (products[index].addedToCart) {
+                cart.push(products[index]);
+            } else {
+                let cartIndex = cart.findIndex(item => item.productName == products[index].productName);
+                if (cartIndex > -1) {
+                    cart.splice(cartIndex, 1);
+                }
+            }
+
+            displayProd()
+            displayCart()
+            storeToLocal()
+            storeCartToLocal()
+        }
+
+        function toggleCart() {
+            let drawer = document.getElementById("cartDrawer");
+            drawer.classList.toggle("open");
+        }
+
+
+        function displayCart() {
+            cartBody.innerHTML = "";
+
+            if (cart.length == 0) {
+                cartMsg.innerText = "Your cart is empty";
+            } else if (cart.length == 1) {
+                cartMsg.innerText = "1 item in cart";
+            } else {
+                cartMsg.innerText = cart.length + " items in cart";
+            }
+
+            for (let i = 0; i < cart.length; i++) {
+                cartBody.innerHTML += `<div class="mb-2">
+      <p class="mb-0">${cart[i].productName}</p>
+      <small>${cart[i].productPrice}</small><br>
+      <button class="btn btn-sm btn-danger" onclick='removeFromCart(${i})'>Remove</button>
+     </div>`;
+            }
+
+            cartCount.innerText = cart.length;
+        }
+
+        function removeFromCart(cartIndex) {
+            let removedItem = cart[cartIndex];
+
+            let prodIndex = products.findIndex(item => item.productName == removedItem.productName);
+            if (prodIndex > -1) {
+                products[prodIndex].addedToCart = false;
+            }
+
+            cart.splice(cartIndex, 1);
+
+            displayProd()
+            displayCart()
+            storeToLocal()
+            storeCartToLocal()
+        }
+
+        function editItem(index) {
+            let newProdName = prompt("edit Item?", products[index].productName)
+            let newProdImage = prompt("new product image", products[index].productImage)
+            let newProdPrice = prompt("new product price", products[index].productPrice)
+            let newProdQuantity = prompt("new product quantity", products[index].productQuantity)
+
+
+
+            if (newProdName == null || newProdName.length == 0) {
+                console.log("nothing to edit");
+
+            } else {
+                console.log(index);
+
+                let newProdObj = {
+                    productName: newProdName ? newProdName : products[index].productName,
+                    productImage: newProdImage ? newProdImage : products[index].productImage,
+                    productPrice: newProdPrice ? newProdPrice : products[index].productPrice,
+                    productQuantity: newProdQuantity ? newProdQuantity : products[index].productQuantity,
+                    addedToCart: products[index].addedToCart
+                }
+                products.splice(index, 1, newProdObj)
+                displayProd()
+                storeToLocal()
+            }
+
+        }
+
+    </script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+</body>
+
+</html>

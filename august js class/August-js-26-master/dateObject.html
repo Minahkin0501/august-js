@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <div id="result"></div>
+
+    <script>
+        //timer-stopwatch and countdown
+
+
+        let time = new Date()
+        console.log(time);
+
+        console.log(time.getDate());
+        console.log(time.getDay);
+        console.log(time.getMonth);
+        console.log(time.getHours);
+        console.log(time.toLocaleDateString);
+        console.log(time.toLocaleTimeString);
+
+        
+        // setInterval,clearInterval, setTimeout
+
+        setInterval(() => {
+            console.log("hello");
+            let today = new Date()
+            result.innerHTML = today
+
+        }, 1000)
+
+        
+        
+        
+        
+        
+        
+    </script>
+    
+</body>
+</html>

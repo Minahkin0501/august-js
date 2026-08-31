@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- <h1 id="result"></h1> -->
+    <table border="3" style="border-collapse: collapse;">
+        <tr id="trow"></tr>
+    </table>
+    
+
+
+    <script>
+
+        // let x =20
+        // let y = x+10
+
+        // x=x+10
+        // x+=10
+
+        for(let carton=1; carton<=15; carton++){
+            trow.innerHTML+=`<td>`
+
+            for(let biscuit=1; biscuit<=20; biscuit++){
+                // console.log(`${carton}carton. ${biscuit}biscuit.`);
+                console.log(`${carton}+${biscuit}=${carton+biscuit}`);
+                // result.innerHTML+=`${carton}x${biscuit}=${carton*biscuit} <br>`
+                
+                trow.innerHTML+=`${carton}x${biscuit}=${carton*biscuit} <br>`
+
+                trow.innerHTML+=`</td>`
+
+            }
+        }
+    </script>
+</body>
+</html>

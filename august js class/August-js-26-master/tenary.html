@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <img
+      id="bulb"
+      height="200"
+      width="200"
+      src="https://static.vecteezy.com/system/resources/thumbnails/017/458/891/small_2x/light-bulb-with-shining-light-cartoon-style-flat-style-hand-drawn-style-doodle-style-symbol-of-creativity-innovation-inspiration-invention-and-ideas-illustration-vector.jpg"
+      alt=""
+    />
+
+    <button id="lightswitch" onclick="switchLight()">switch off</button>
+
+    <script>
+      function switchLight() {
+        console.log("i am working");
+
+        let bulbb = document.getElementById("bulb");
+        // if (bulbb.style.filter == "grayscale(100%)") {
+        //   bulbb.style.filter = "none";
+        //   document.getElementById("lightswitch").innerHTML = "switch off";
+        // } else {
+        //   bulbb.style.filter = "grayscale(100%)";
+        //   document.getElementById("lightswitch").innerHTML = "switch on";
+        // }
+
+        bulbb.style.filter == "grayscale(100%)"
+          ? ((bulbb.style.filter = "none"),
+            (document.getElementById("lightswitch").innerHTML = "switch off"))
+          : ((bulbb.style.filter = "grayscale(100%)"),
+            (document.getElementById("lightswitch").innerHTML = "switch on"))
+
+      }
+
+      // condition?statement:else statement
+    </script>
+  </body>
+</html>

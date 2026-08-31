@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- Document Object Manipulation -->
+    <h1 id="teach">I am teaching my Js students</h1>
+    <h1 id="greeting">Hello,<span id="pam">my dear students</span></h1>
+
+
+    <script>
+        console.log(document.getElementById("teach"));
+
+        document.getElementById("teach").innerText="We are in class"
+        document.getElementById("teach").style.color="red"
+        document.getElementById("teach").style.backgroundColor="black"
+        // teach.innerHTML = .style= background-color= "black"
+
+        console.log(document.getElementById("greeting").innerHTML);
+
+    greeting.innerHTML = '<p style="color:red">I am here, a p tag</p>';        
+        
+    </script>
+</body>
+</html>

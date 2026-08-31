@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="lyrics"></div>
+</body>
+    <script>
+            for(j=99; j>=0; j--){
+            if(j>1){
+                lyrics.innerHTML+=`${j}bottles of beer on the wall, ${j} bottles of beer <br>
+            Take one down and pass it around, ${j-1} bottles of beer on the wall <br>
+            <br> <br>
+            `
+            }else if (j==1){
+                lyrics.innerHTML+=`${j}bottles of beer on the wall, ${j} bottles of beer <br>
+            Take one down and pass it around, no more bottles of beer on the wall <br>
+            <br> <br>
+            `
+            }else{
+                lyrics.innerHTML+=`no more bottles of beer on the wall, no bottles of beer <br>
+            Go to the store and buy some more, 99 bottles of beer on the wall
+            <br> <br>
+            `
+            }
+            }
+        
+    </script>
+</html>
